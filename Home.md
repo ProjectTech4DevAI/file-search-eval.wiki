@@ -14,26 +14,26 @@ in Tech4Dev workspace. Throughout, we assume
 
 2. You have followed the general setup [described in the README](https://github.com/ProjectTech4DevAI/file-search-eval#setup)
 
-### Kunji phase 1 data
+### Kunji phase data
+
+Kunji data is split across two Github repositories differentiated by phase:
+
+1. [Phase 1](https://github.com/ProjectTech4DevAI/veddis-eval-data)
+2. [Phase 2: Haryana](https://github.com/ProjectTech4DevAI/kunji-haryana-data)
+
+They have the same structure, so using either can be reduced to
+variable naming. For this example:
 
 ```bash
-git clone https://github.com/ProjectTech4DevAI/veddis-eval-data.git
-./bin/run-prompts.sh \
-    -p veddis-eval-data/prompts \
-    -d veddis-eval-data/docs \
-    -g veddis-eval-data/assessments/correct \
-    | ./bin/run-evals.sh \
-	  -g veddis-eval-data/assessments/correct > evaluations.jsonl
+KUNJI_DATA=veddis-eval-data
+# KUNJI_DATA=kunji-haryana-data # also valid, for Phase 2 Haryana data
 ```
 
-### Kunji phase 2 data (Haryana)
+From there we can clone the repository and run the scripts:
 
 ```bash
-git clone https://github.com/ProjectTech4DevAI/kunji-haryana-data
-./bin/run-prompts.sh \
-    -p veddis-eval-data/prompts \
-    -d veddis-eval-data/docs \
-    -g veddis-eval-data/assessments/correct \
-    | ./bin/run-evals.sh \
-	  -g veddis-eval-data/assessments/correct > evaluations.jsonl
+git clone https://github.com/ProjectTech4DevAI/${KUNJI_DATA}.git
+gt="-g $KUNJI_DATA/assessments/correct"
+./bin/run-prompts.sh $gt -p $KUNJI_DATA/prompts -d $KUNJI_DATA/docs \
+    | ./bin/run-evals.sh $gt -u $KUNJI_DATA/prompts/user > evaluations.jsonl
 ```
